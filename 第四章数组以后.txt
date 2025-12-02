@@ -1,0 +1,796 @@
+return 1：使函数结束，break：循环结束
+return 0：状态码（告诉操作系统程序执行完毕并且没有出错），对应return 非0值（程序出错）
+return ：c/c++函数终止关键字，执行到return需要停止执行后续所有代码，带返回值回到函数调用的地方，而main函数是程序入口函数，回到main函数调用就相当于终止main函数
+                                                                                                                                                                                       
+数组
+（1）一维数组
+：具有一定顺序关系且*类型相同*的若干变量的集合，变量→数组的元素
+1.语法格式
+：类型标识符 数组名[常量表达式]
+e.g:          int score[5];--存放5个整型变量的连续内存空间
+2.存储
+元素占用空间大小与类型表示符一致，e.g:每个int score[i]占有4个字节，元素地址=基地址+n*4(int)→偏移量
+
+score：数组名：score→地址常量，表示数组在内存中的起始地址
+score[i]：数组元素（这里是整型变量），[下标]，下标从0开始
+数组名：数组所占内存空间起始地址，在内存中表示连续的一段存储空间（存储所有元素）
+3.初始化
+e.g:     int score[]={50, 70, 90, 96, 92};   
+          int score[5]={50, 70, 90, 96, 92};  
+          int score[10]={0}
+          int score[10]； //无初始化 
+
+4.访问（读和写）
+ e.g:#include <iostream>
+using namespace std;
+int main() {
+    int score[10];
+    
+    cout << "请输入10个分数：" << endl;
+    for (int i = 0; i < 10; i++) {		//i=10的话会越界（下标的下界为0,10个元素，因此上界为9）
+        cout << "score[" << i << "] = ";
+        cin >> score[i];     //每次循环选取一个数组元素，从键盘中读取数字赋值到数组元素（变量）
+    }
+（2）字符数组
+1. 初始化
+e.g:char str[] = "hello!"; 	//最简单表现形式
+      char str[] = {"hello!"};
+      char str[9]={'h','e','\0'}
+      char str[6]={'h','e','l','l','o'}    //不是字符串，没有结束表示，字符串常量需要以结束符标记
+
+2.存储
+每个字符串常量最后要加上结束符'\0'来标记字符串结束（
+-=char array[10]={"hello"} /"hello"   
+-手动添加：系统不能判定出什么时候结束时，比如逐个赋值数组编译器无法判断越界，cin也不会自动添加'\0'
+        cin>>只会读取到空白字符前的内容，空白字符本身会留在缓冲区，且只支持单个string类型
+注意：不要忘记为‘\0’留出空间，e.g:hello的数组大小至少为6
+
+3.字符数组的输入输出
+1）逐字符输入（getchar()）
+   int i;
+   char str[20]
+   for(i=0; (str[i]=getchar())!='\n';i++);  →是个语句，有；，为空语句          //每次读取一个字符，并判断和‘\n’想不想等，如果从键盘中输的是换行符则循环结束
+   str[i]=‘\0’;   // 添加字符串结束标志!
+   cout<<str<<endl; 
+2）字符串形式输入
+C的库函数strcpy（字符数组1，字符串2）→将字符串2复制到字符数组1中(拷贝）
+↑头文件#include<cstring>
+
+e.g:
+char  str1[10] ="，str2[]="hello"
+strcpy（str1，str2）
+或
+strcpy（str1，“hello”）
+
+注意：cin会跳过输入中的空白字符（空格，制表符，换行符等）cin>>遇回车停止（键盘回车，也就是计算机中的‘\n’）
+
+e.g:
+char str1[80];  
+for(int k=0; k<10; k++)  
+cin>>str1[k];  
+str1[10]=‘\0’;
+
+printf(“%s\n”,str1)
+char str2[80];	//这里直接读取一整个数组，因此会自动添加'\0'
+cin>>str2; 	
+cin.getline(str2, 80, '\n');	//从键盘中读取一串字符存储到到str2中，80表示包括空字符不超过80
+cout<<str2<<endl;
+
+char str3[80];	//c格式
+gets(str3); 	//gets函数：从键盘输入一组字符，gets（c1）c1表示内存，char c1[80]
+puts(str3);	//puts函数：向显示器输入一组字符
+3）数组赋值
+1.strcpy：字符数组拷贝：strcpy→逐字节赋值字符串内容,用于以‘\0’结尾的字符串函数
+2.memcpy：memcpy（arr2，arr1,sizeof(arr1）)
+3.循环复制
+二.多维数组
+：二维及以上的数组
+数组名[常量表达式1][常量表达式2] （x，y轴）
+2.初始化
+char tree[][k] 	//k为常数，第一个维度值可以省略不写，剩下的维度不能省略
+int a[2][4]={{2,1},{1}}  //其余元素填0
+int counts[512][256]  //其余元素填0
+3.多维数组访问
+e.g：
+const int M=8,N=4;
+char matrix[M][N];
+for(int i=0;i<M;i++)
+{    for(int i=0;i<N;j++)
+    cin>>matrix[i][j];
+}
+4.多维数组储存
+数组在C/C++中按行存储（行优先）
+（三）枚举类型
+注：枚举，结构体，联合体：自定义类型（先定义类型再用类型定义变量）
+
+（1）定义
+enum 枚举类型名{枚举元素列表}	//定义数据类型并列举可能的值,本质存储的是整数，默认值→：0,1,2...
+ps：定义只会枚举元素按常量处理，不能赋值
+enum weeday ={sun,mon,Tue,wed}    //sun=0..wed=4，定义枚举类型
+weeday day;          //定义枚举变量，weekday类型变量
+（2）
+可以直接赋给整型变量，但是整型变量需要进行*强制类型转换*才能赋给枚举变量
+隐式类型转换只有系统自定义类型才能完成，自定义类型需要进行强制转换
+e.g:  
+int n；
+weekday today；   //将today化为weekday类型
+weekday today =（weekday）n     //强制转换n为weekday
+（四）.结构体
+用struct定义
+e.g:
+struct student
+{
+       long num；
+       char name[20];
+       char sex;
+       int   age;
+};  (注意必须以分号结束结构的定义）
+int main{.....}
+2.结构成员访问（struct）
+结构变量名.成员名
+e.g：student s1；
+s1.name=1
+cout<<s1.name<<endl;
+ps：圆点操作符（.）是双目操作符→  .表示访问
+不同结构体变量不能相互赋值↓两个结构体所占内存不同
+struct student1               struct student2
+{   long num; 	     {   long num; 
+     char name[20];            char name[20]; 
+     char sex; 	         char sex; 
+     char addr[30];	         int age; 
+     int age; 	         float score; 
+     float score; 	            char addr[30];
+				}；
+}；
+3.结构数组
+student classA[30];	   →student类型数组，有30个变量
+classA[2].age;	→访问第二个学生的成绩
+可使用#pragma pack(n)来设定结构体存储的字节对齐方式
+n即为对齐数（字节）
+4.结构体拷贝
+-可以直接复制：inventory[97]=inventory[87];
+-用memcpy拷贝：memcpy（&inventory[97],&inventory[87]）	//对于指针成员是深拷贝
+
+（五）联合体
+1.定义
+union 联合类型名
+e.g:  union uarea    //联合体类型，不分配内存
+        {
+         char c_data;
+         short s_data;
+         long ;_data;          
+            uarea ux;
+  }	//联合体变量，根据uarea这个类型创建一个具体变量ux，系统会给ux分配内存（大小等于联合体最大内存成员的大小）→联合体成员共享一块内存，同一时间只有一个成员使用
+
+2.ps
+--不能对联合体变量赋值，也不能在定义时初始化；
+--不能用联合体变量作函数参数或返回值；
+--联合体类型可省略名称（无名联合体），常用做结构体类型的内嵌成员
+
+3.ppt p27
+
+4.从键盘输入多个字符串，统计不同字母出现次数（gets函数/cin.getline：一次输入所有/for＋cin逐个输入）
+void main() 
+{  const int N = 80, NUM = 26;  
+    char buffer[N], letters[NUM];
+    int k =0, i = 0, counts[NUM] = {0};        
+    do               //循环输入每一个字符串 
+    {  cout<<"enter a string:\n"; 
+        cin.getline(buffer, N,'\n');       //输入字符串，实则分别存储了字符  //读取用户输入的字符，直到读到‘\n’（不存入buffer，结尾自动加‘\0’）
+        for( k = 0; buffer[k] != ‘\0‘; k++ )      //统计字符串字母出现的次数，字符串结尾为'\0',检测到空字符时跳出循环
+        {   i =tolower( buffer[k]) - ‘a’;  	//大写变成小写，’a’被编译器认为成ASCll值，进行字符常量运算即是对ASCll值运算
+             counts[i]++;
+            //counts[tolower( buffer[k]) - 'a']++;
+        } 
+    }while (buffer[0]!=‘\0’);	//什么都不输入回车就代表输入了空字符(系统自带），跳出循环
+    cout<<"the statistics result:"<<endl;  
+    for (i=0; i<NUM; i++) //输出统计结果 
+    {    letters[i] = (char)(‘a’+i);  	//’a’的ASCll＋i是xx的ASCll
+          if (counts[i]>0)  
+                 cout<<letters[i]<<":   "<<counts[i]<<endl;         
+    } 
+}
+
+注：
+1.tolower函数是大写变成小写的代码
+
+cin&cin.getline的区别
+cin>>:遇到任意空白符（空格，换行，制表）停止，不读取，不丢弃停止符，把停止符留在缓冲区
+cin.getline:遇到换行符\n才停止（中间空格会正常读取），会读取并丢弃停止符\n(从缓冲区删除）
+从键盘输入内容先储存到缓冲区
+cin.ignore():可以清空
+形参为数组：
+1.（int arr[]）:，编译器处理的是int *arr（指针），sizeof（arr）=8（指针大小）
+2.（int arr）：普通int变量，sizeof（arr）=4
+3.（int arr[2]):处理的是int* arr（指针），sizeof（arr）=8
+函数
+主函数被操作系统调用
+1.概述
+面向过程：自顶向下，结构化
+2.库函数&自定义函数
+函数接口（原型/声明）：处理函数的数据和结果类型
+e.g: float cal（float r）
+函数定义
+函数接口（函数名（形式参数表））→函数声明（函数原型声明）
+{
+   函数体（变量声明和执行语句）
+}
+1.函数返回值
+由背调函数返回给主调函数值的类型（return语句完成）
+e.g: 
+int max(int x,int y)
+{
+if(x>y)return x;
+else return y;
+}
+2）
+无参必须写void
+void display（）		//没有返回值，不用写return
+{
+  cout<<"no return"<<endl;
+}
+e.g 3（函数调用）：
+#include <iostream> 
+#include <fstream> 
+using namespace std; 
+int CalMean(char chFileName[]); 
+int main() 
+{    char chFileName[80]=""; 
+      int m;
+      cout<<"输入文件名:"; 
+      cin>> chFileName; //输入文件名 
+      m=ChlMean(chFileName);		//调用chlmean函数，打开chFileName文件进行操作，并将返回值结果赋值给m
+      cout<<"平均值=" <<m<<endl; 
+      return 0;
+} 
+错误案例：
+int get_average(int arr[2],mat[2][3])
+{}
+get_average(arr[3],mat[2][3])
+→自定义函数的形参是数组，但是调用时实参填的arr[3]表示的是数组元素，类型不相符导致报错
+
+2.递归函数
+：函数体内有调用自己的语句或通过其他函数来简介调用自己，相应函数调用方式：递归调用
+-直接递归调用
+-间接递归调用
+e.g:(阶乘）
+#include <iostream>
+ using namespace std;
+ int  fact( int n);	//获取int类型变量n，返回int类型
+ int main()
+ {  cout<<"输入n：";
+     int n, n_fact;
+     cin>>n;
+     n_fact=fact(n);
+     printf( "%d 的阶乘为：%d\n", n, n_fact);
+     return 0;
+ }
+
+int  fact( int n)
+{  int  fn;		//储存阶乘值
+    if (n==0)
+       fn = 1;
+    else
+       fn=n*fact(n-1);
+    return fn;
+}
+
+3.内联函数（本质不是个函数。无调用和返回）
+：函数被调用和返回时，系统会保存（调用时）和恢复（返回时）主调函数的相关信息，以将控制权转给被调函数，c++通过内联函数节省时间开销
+注：以上面为例，当执行到int n，n_fact的时候，系统将main函数当前执行状态记下来（存在栈的内存空间），恢复是指系统从栈取出main函数的状态，同时cpu回到main
+内联函数：
+inline 函数类型 函数名 （形式参数表）
+{
+      函数体
+}
+注：
+内联函数不能包含循环，switch语句
+系统在编译时将内联函数的函数体代码插入相应的函数调用处，成为主调函数一部分（因此不存在函数的调用和返回过程）
+一般只把短小的函数定义成内联函数
+
+inline int max(int a,int b)
+{
+    return (a>b?a:b）
+}
+void main()
+{
+    cout<<max(-9,9)<<endl;		//本质是代码替换
+}
+
+4.重载函数
+功能类似的函数用相同的名字(同名函数，作用域相同）
+#include <iostream>
+using namespace std;
+double CircleArea(double radius=1.0)		//若调用函数时候没有填参数，则为默认参数
+{	const  double PI=3.14; 
+	return  PI*radius*radius;
+}  
+double CircleArea(void)
+{	const  double PI=3.14; 
+	return  PI*2*2;
+} 
+void main()
+{
+	cout<<CircleArea(10.0)<<endl;
+    cout<<CircleArea()<<endl;
+}
+注意：
+1）编译器不会以形式参数标识符区分重载函数，如：int max(int a,int b);  和int max(int x,int y)
+2)编译器不会以函数类型区分，如：int max(int a,int b);  和float max(int a,int b)  →会被认为声明两次而编译错误
+5.默认参数设置规则
+：具有默认参数值的参数右边，不能出现没有默认值的参数
+e.g:
+ int CubVol(int length, int width=1, int height=1);  //正确
+ int CubVol(int length, int width=1, int height);  //错误
+
+ps：函数先声明后定义，可在函数声明时就为参数指定默认值
+
+5.预处理命令（编译源程序之前）
+预处理命令在编译第一遍扫描前，与处理程序会把代码所有程序都替换成定义的字符串，只是简单的文本替换，变量在编译时会占用内存
+宏：编译前的预处理机制，编译器会把代码定义的宏名，机械替换为预设文本
+1）
+#include<头文件>
+<>:在系统路径下搜索该文件（系统预设的，比如头文件固定存放地）
+#include"头文件"
+“”：先查当前项目目录找不到再查系统预设路径（包含自己写的头文件）
+#include "clock.h"(main.cpp中）时
+编译器处理main.cpp中的#include "clock.h"时，会把clock.h文件里的所有内容（类声明，宏）粘贴到#include所在位置
+
+2）宏定义（#define操作）
+#define 标识符 string
+e.g:define PI 3.1415    //无参宏
+PI：标识符（符号常量/宏名）
+#define max(a,b)(a>b?a:b)   //有参宏
+#undef:撤销#define
+
+e.g: 
+#define PI 3.1415
+#define S(r) (r)*(r)*PI	//带参宏名，(r)*(r)*PI：短代码
+int main()
+   {   double r=3.0;
+       cout<<S(1+1)<<endl;
+       return 0;
+        }    
+宏定义中注意：S（r+1）时候是r+1*r+1*r+1：所以是需要带括号
+
+3）条件编译
+#define PI 3.142
+#ifdef PI	   //条件编译：判断PI是否被定义过，前面有没有#define
+   float r=3,c;
+   c=2*PI*r;   
+#endif
+
+#ifndef PI	     //条件编译，判断PI是否没被定义过（not defined）
+ float r=3,c;
+  c=2*3.14*r;
+  cout<<r;
+#endif
+
+#define POWER 1   // 宏定义：将POWER替换为1
+int main()
+{
+#if POWER == 1    // 条件编译：判断“POWER的值是否等于1”
+  cout << "power==1" << endl;
+#elif POWER == 2    // 否则如果：判断“POWER的值是否等于2”
+  cout << "power==2" << endl;
+#else             // 否则：以上条件都不满足时
+  cout << "power==3" << endl;
+#endif
+  return 0;
+}
+
+1.全局变量&局部变量
+—全局变量（也称外部变量）：占据全局（静态）区内的存储单元（程序运行过程始终存在，能被程序所有函数访问，而局部变量会有调用和不调用—动态）
+ps：c++全局变量默认初始值为0
+—局部变量：函数内部定义的变量，函数的形参
+—作用域：标识符（变量）作用的范围
+—内存执行：
+-栈区  堆区  全局（静态）区  常量区  代码区
+-栈区：存储单元较小    堆区：存储单元较大    常量：const，define不在常量区，define是编译处理
+-未设置初值，将全局变量初始化为0
+ps：函数内部变量通常占据栈区
+
+2.作用域
+—全局作用域
+—局部作用域
+1）块作用域
+2）函数作用域
+3）文件作用域
+—当前文件的全局变量/函数
+—其他文件访问文件作用域变量（内部链接→外部链接）
+1.定义文件:不加static
+2.访问文件：用extern声明改变量
+e.g:
+text1.cpp: int a=10;
+text2.cpp:
+extern int a;(告诉编译器“a在其他文件定义，类型是int”
+int main()
+{   cout<<a<<endl;
+    return 0;
+}
+4）变量存储类型
+-auto：栈区
+函数内部定义的变量，形参变量→auto
+
+-extern：全局区
+：声明外部实体（告诉编译器这个变量/函数定义在其他文件中，链接时会找到他）
+ps：声明≠定义
+定义：分配内存+初始化，e.g:int a=10
+声明：仅告诉编译器变量/函数的类型，名字，不分配内存，可声明多次
+e.g:
+extern int m;
+void max(int x,int y)
+{cout<<m<<endl;}
+int m; //前面先声明在这里再定义，才不会报错
+
+-static：static 变量→那么此变量为静态变量，限制为本文件（针对外部变量和函数）
+静态变量：静态全局变量+静态局部变量
+1）存储方式
+程序开始运行时候就会分配存储空间
+
+-register：CPU寄存器
+：建议编译器将变量存寄存器（变量频繁使用，寄存在CPU中增加访问速度）
+ps：寄存器没有地址，所以不能&，仅适用于局部变量
+3.标识符的可见性
+\内层标识符（变量）与外层一样时候，外层不可见，内层可见
+若要使用全局变量，可以使用作用域运算符“::”访问
+4.变量存储方式和生存期
+1）变量存储类型
+—auto类型：栈区
+-函数内部定义的变量，形参变量都是auto
+—extern：全局区   外部变量
+-多文件程序中，一个文件需要使用其他文件定义的全局变量
+static：全局区    static int a，int b；
+—register：CPU里的寄存器
+2）生存期
+静态&动态
+3）信息传递
+1.值传递
+2.地址传递
+
+
+编程语言
+指令：计算机为完成一个基本操作所需要的控制信息（由操作码（计算机执行的某种操作（+，-））和地址码（→操作数存放位置或操作数本身）组成）
+1.机器语言
+二进制代码表示（计算机硬件直接执行）
+2.汇编语言
+机器语言的符号化形式
+ps：与CPU的指令系统密切相关，汇编→汇编程序→机器语言
+3.高级语言
+
+编译程序：将源程序→目标程序→执行目标程序
+解释程序：逐条读源程序语句并解释执行，即不缠上目标程序（e.g:python,Java）
+编译→链接（链接器将目标代码文件和库文件合并生成.exe文件）
+
+
+
+一.指针（变量存的是地址）
+动态内存分配：实际需求临时申请/释放内存的机制（程序运行时申请）
+：内存来自堆区，需要手动申请（new/malloc）和释放（delete/free）
+静态内存分配：编译时，内存来自栈区或全局/静态区
+动态分配内存通过指针访问
+e.g:
+void test（）{
+int*p=new int(10) 	运行时申请一块int大小的堆内存，值为10
+cou<<*P<<endl;	//指针p存储了这个地址，成为访问堆内存的唯一入口
+delete p;
+}
+e.g2:
+name=new char[strlen(c)+1];	      //strlen（c）运行时计算，动态决定内存大小，指针name保存堆内存地址
+//在name堆上分配内存，大小为字符串c+1，strlen（c）表示获取c的字符串长度，不包含'\0'
+strcpy（name，c） //name和c是变量，储存的是地址，name=c的时候复制的是地址而不是地址指向的内容（浅拷贝）
+int*a;    ：一级指针
+int(*a)[];   ：指向一维数组的指针 
+int*a[];   ：指针数组
+int*a();   ：返回值为指针的函数
+int**a;   ：二级指针
+int(*a)();  ：函数指针
+2.概念
+1）指针和地址
+指针变量的值及地址
+int *p;
+cout<<p<<&p 	→p代表变量内容，内容是地址值，&p给这个指针变量分配的地址
+2）初始化
+声明后值是随机的，需赋值为0/NULL（空指针，不指向任何内存单元）如果不确定指向
+e.g:
+char h='A';
+char *p=&h
+2）数据的访问
+直接访问&间接访问
+直接访问：通过变量访问     间接访问：使用指针访问
+#include<iostream>
+using namespace std;
+int main()
+{
+	int k[5] = { 1,2,3,4,5 };
+	int* p = NULL;
+	p = &k[0];
+	for (int i = 0; i < 5; i=i+2)
+	{
+		cout << *(p+i) << endl;	//p存的地址指向的值，*p代表访问这个指针所指的内容
+		cout << p + i << endl;	//p存的地址
+		cout << p[i] << endl;	//指向的值
+	}
+int t = &k[4] - &k[1];
+int m = p[4] - p[1];	//数组值相减
+cout << k<<" "<<" " << t<<" "<<m;	//指针相减表示两个指针之间能存放多少指定类型的数据
+
+}
+
+3）空指针&野指针
+空指针：指针变量指向内存中变量为0的空间→初始化指针变量，注意：空指针指向内存不能为访问
+e.g:*p=NULL；
+p=100；   //会报错，空指针不能访问
+野指针：没有全校操作的内存，拿指针指向他
+e.g:
+int*p =（int*）0x1100；   //0x1100是十六进制，int*使他成为指针，指向地址编号为0x1100的内存空间，此内存空间没有权限访问
+4）动态内存
+1.C语言
+malloc()申请，free释放
+
+void *p(malloc(unsigned int size)); →void *p=malloc(size)的简化写法，堆内存分配size字节的空间，返回该空间的起始地址（void*,malloc不知道要存什么类型数据）
+void *p：定义一个通用指针p，接受malloc返回的内存地址
+int *pn=(int *)malloc(sizeof(int));	//int*：强制转换为int*类型
+void free(void * ptr)	
+
+2.C++语言
+e.g:
+int *p=0;
+pi=new int(10);	//申请成功pi则获得有效地址，存放int 10；
+delete pi;
+e.g:(数组）
+int *arr=0；
+arr= new int[10];	//申请了10个int类型的连续内存空间，arr指向首地址
+delete[]arr;
+
+3.引用（c++才有）
+&定义（声明的同时初始化）
+e.g:
+int someint；
+int &refint=someint；	//&refint是someint的引用
+
+
+4）const修饰指针
+1.常量指针
+const int *p=&a；
+-指针指向可以改，指针值不可以改
+2.指针常量
+int *const p=&a；
+-指针指向不能改，指针指向的值可以改
+3.const修饰指针和常量
+const int *const p=&a；
+-指针的指向和指向的值都不能改
+5）指针访问数组
+e.g:
+#include<iostream>
+using namespace std;
+int main()
+{
+int arr[6]={0,1,2,3,4,5);
+int *p=arr;	arr就是数组的首地址
+cout<<*p<<endl;
+for(i=0;i<=5;i++)
+{
+   *p=arr[i];
+cout<<*p<<endl;
+p++;
+}
+return 0;
+}
+6)指针函数
+int *fun(int k):返回指针实际上是返回了一个内存单元
+7）函数指针（指向函数的指针）
+e.g:
+int(*fun)(int,int)
+float S（float width,float height）
+{xxx}
+float V(float S1,float height)
+{xxx}
+int *cal(float,float);
+cal=S;
+cal(width,height);
+cal=V;
+cal(S1,height);
+
+8)字符串处理函数
+1.字符串长度
+int strlen(const char *string)	//'\0'不计入
+2.字符串复制
+char *strcpy(char *s1,const char *s2)
+3.字符串按照长度复制
+char *strncpy(char *s1,const char *s2,int n)
+4.字符串比较
+int strcmpy(const char *s1,const char *s2)
+5.字符串连接
+char *strcat(char *s1,const char *s2)
+6.指针访问结构体
+struct student
+{ string name;
+int age;
+int score;
+};
+int main()
+{
+   struct student s={"zhangsan",18,100};
+  //普通访问  .访问
+cout<<s.name<<s.age<<s.score<<endl;
+//指针访问,需要->访问
+cout<<p->name<<p->age<<p->score<<endl;
+}
+
+/打印学生信息的函数
+//1.值传递
+void printSudent1(struct student s)		//值传递调用时系统会再分配一个内存空间然后把主函数的值复制过去
+{
+	s.age = 100;
+	cout << "子函数 姓名" << s.name << s.age << s.score << endl;
+}
+//2. 地址传递		//地址传递调用时会把主函数s地址传给调用函数，会直接修改地址对应的内存
+void printStudent2(struct student* p)//形参是指针，指针储存的是地址
+{
+	p->age = 200;
+	cout << "name" << p->name << p->age << p->score;
+}
+int main()
+{
+	struct student s;
+	s.name = "zhangsan";
+	s.age = 20;
+	s.score = 85; 
+	cout << "print in main " << s.name << s.age << s.score << s.name;
+	//printSudent1(s);
+	printStudent2(&s);		//参数为地址 
+	return 0;
+}
+
+
+4.类和对象
+-面向对象三大特性：封装，继承，多态
+1）封装
+-将属性和行为作为一个整体
+#include<iostream>
+using namespace std;
+	//圆周率
+	const double pi = 3.14;
+
+
+	//设计一个圆类，求圆的周长
+	//圆求周长公式：2*PI*半径
+
+	//class 代表设计一个类，后面紧跟类名
+	//class中的属性和行为统称为成员
+//属性→成员属性  成员变量
+//行为→成员函数  成员方法
+	class Circle
+	{
+		//访问权限
+		//公共权限
+	public:
+		//属性
+		int m_r;
+
+		//行为
+		//获取圆的周长
+
+		double calculateZC()		//函数
+		{
+			return 2 * pi * m_r;
+		}
+	}; 
+	int main()
+	{
+		//通过圆类。创建一个具体的圆（对象）→实例化
+		Circle c1;
+		//给圆的对象的属性进行赋值, 。访问
+		c1.m_r = 10;
+		cout << "圆的
+——访问权限
+1.public   公共权限		类内外都可访问
+2.protected  保护权限	成员  类内可以访问  类外不可访问（读写均不行）    子类（class里面再定义的一个class，或者其他函数）可以访问父类的保护内容
+3.private    		成员   类内可以访问  类外不可以访问    子类不可以访问父类的私有内容
+
+struct&class区别
+：默认访问权限不同
+class：private
+struct：public
+
+成员属性设为私有：自己控制读写权限—可以自己检测数据写权限的有效性
+成员函数：在class里面，判断两个是否相等可以拿一个class里面默认的值和一个外加赋值来判断
+bool：判断T/F
+
+1.类名和作用域操作符::来表示函数属于哪个类
+e.g:
+void clock::SetTime(int new=0,int new M=0,int new S=0)	//SetTime（）函数定义，属于clock类
+{
+hour=newh;
+minute =newM;
+second =newS;
+}调用这个函数时没有给实参，就会按照默认的形参值将时钟设置到午夜零点，注意：默认值要写在函数原型声明中，函数体重不用写默认值
+2.内联函数成员
+1）隐式说明
+：类声明时定义的成员函数都是内联函数，函数定义时没有任何附加说明
+e.g:
+class clock
+{
+public：
+void ShowTime()	//默认为内联函数
+{
+cout<<Hour<<endl;
+}
+}
+2)
+类声明后定义内联函数：
+inline void clock::ShowTime()
+3.成员函数的重载
+注意：类名也是成员函数名的一部分，所以即使两个类的成员函数名一样，也不能认为是重载
+4.对象定义使用
+类声明的数据成员不能有具体属性值，只有对象成员才有
+e.g:class clock
+clock c1；
+
+头文件：.h：暴露接口，隐藏实现
+e.g:
+#ifndef clock_h
+#def clock_h
+class clock
+{
+xxx};
+#include "clock.h"
+void clock::settime(int newh,int new M,int new S)
+{xxx}
+void clock::ShowTime()
+{xxx}
+#include "clock.h"
+#include <iostream>
+int main()
+{xxx}
+5.类的作用域与可见性
+类的作用域内一个类的成员函数堆本类的其他成员无限制访问
+6.构造函数&析构函数（分别完成对象初始化和清除工作）
+1）构造函数（初始化对象）
+e.g:
+class clock
+{
+public:
+clock(int a,int M,int S);    //构造函数
+}
+构造函数外部实现
+clock::clock(int M,int S)
+{xxx}
+—复制构造函数
+复制对象
+e.g:
+class clock
+clock ca(10,8,9);
+cc=ca	//自动调用复制构造函数
+clock cc（ca）//用复制构造函数将ca复制到cc
+默认复制构造函数赋值指针成员时候，只赋值地址，不复制堆内存内容，析构时会导致对同一个堆内存重复释放导致崩溃
+e.g:
+student(student&);	//复制构造函数的原型
+student::student(student& s)		//复制构造函数的实现
+{
+	id = s.id;
+	age = s.age;
+	score = s.score;
+	name = new char[strlen(s.name) + 1];
+	if (name!- 0)
+		strcpy(name, s.name);
+
+
+}
+2）析构函数
+生存期：全局对象和静态对象是静态僧存取；局部对象和堆对象是动态生存期；
+函数定义的局部对象，当函数运行结束返回时，局部对象会消失，堆对象在使用delete运算符后消失
+~类名（）；
+系统提供默认析构函数：
+~类名（）{ }，只释放对象的数据成员所占用的空间，但不包括堆内存空间
+e.g:
+class clock{
+private：
+char *data；
+}
+~clock（）
+{
+delete[]data;
+}
+3.对象数组

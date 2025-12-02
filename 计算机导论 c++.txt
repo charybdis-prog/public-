@@ -1,0 +1,438 @@
+main函数是int类型，需要有一个return语句，return 0表示程序正常结束
+main（）：括号为空（void）表示不接受任何命令行参数，即程序启时就要输入的参数，如果在函数内才有cin>>n,就不是启动时传参数
+编译：生成机器码但不分配运行时的内存（对象的空间）
+链接：把多个目标文件，库文件合并成可执行文件，不分配运行时内存，只是组装代码，直到程序被加载到内存并开始运行的才会实际分配内存（内存分配位置-栈，堆等由对象的作用域决定）
+程序运行的内存（栈，堆等）在硬件上都是物理内存（RAM），但被操作系统通过虚拟内存机制划分成逻辑区域，register是建议编译器把变量放在cpu寄存器里面（不是内存）
+
+调试：程序运行时候
+f5：开始调试，shift f5停止调试
+ps：应用未运行，f5启动应用执行并到达第一个断点，应用已经运行，f5：继续执行应用直到到下一个断点/结束
+单步跳过(f10)，跟踪，也就是单步执行(f11)，跳出单步（shift f11），断点（f9）
+
+debug-windows-watch窗口
+
+内存工作模型
+存储器（硬盘和内存）内存存储（数据和程序）处理器执行
+操作系统会把内存划分区域来使用（代码区，数据区等），被编译成 机器码 的程序在执行时会被复制到内存的代码区，程序的变量和常量会被放到数据区
+内存分区（存储单元）数据区：
+-栈区：auto变量，形参变量（系统自动管理）
+-堆区：较大内存空间（用相关函数申请释放），c++：new&delete
+-全局（静态）区：系统自动管理
+-常量区
+-代码区
+——上四个：数据区（存储变量），运行：从代码区取指令，一条条取
+
+位（bit）
+字长：计算机一次处理的实际位数长度
+16位机（2的16次幂-控制单位0,1）
+地址编址
+存储器由存储单元构成，每个存储单元都有地址编号
+32位系统：32个bit，四个字节
+2的四次方是16，
+地址00A32004是16进制，每个数字有4个bit，八个数字32个bit，也就是四个字节
+地址以字节为单位
+1km=1G
+1 千字节（KB）= 2^10 字节 = 1024 B
+1 兆字节（MB）= 2^10 KB = 2^10 × 2^10 B = 2^20 B
+1 吉字节（GB）= 2^10 MB = 2^10 × 2^20 B = 2^30
+2的十次幂：
+4GB，2的32次个字节的存储单元
+
+
+0b：二进制
+
+void：空类型（没有返回任何东西）
+
+基本数据类型和表达式
+ASCll
+7bit编码（标准ASCll）2的7次：128个字符
+ASCll码值：是0~127的整数
+c++标识符（程序正文）
+第一个字符必须是大小写字符/下划线，不能是数字
+不包含空格+-；等
+标识符区分大小写
+分隔符
+{}（），；：
+空白：tab，空格，空行
+带符号整数：补码（负数）
+sizeof：字符占几个字节
+1.变量命名
+（1）标识符命名规则
+（2）变量定义时，系统会分配内存空间
+	整数：定点存储：int&char
+
+字符型（字符-ASCLL/int：要注意带不带符号）
+char：储存的是字符对应的ASCll值。可以储存单个字符
+（signed）char ：-128~127	一个字节
+unsigned char 1 0~255
+浮点型
+-单精度：float
+-双精度：double
+-扩展精度浮点型：long double
+-布尔型
+bool flag
+-整型
+short 	两个字节   -32768~32767（2^15-1）——取值范围
+float/int	两个字节  字节要记住  （-2^31~2^31-1）
+超过取值范围会发生溢出问题
+e.g:
+void main(void)
+ {
+ }
+ short k=2000, p;
+ p=k*k;
+ cout<<p<<endl;
+ cout<<k*k<<endl
+对于任意整数 N，其二进制表示若超过 32 位，可分解为：N = A × 2³² + B
+p因为溢出，short只能有16位，因此得截断低16位，计算方法为4000000%65536（2^16）
+e.g:
+）char c1= ′\376 ′ ;
+ unsigned char c2=′\376 ′ ;
+ short int i1=c1, i2=c2;
+\376为十进制的234，超过了char取值范围（-128~127），234在二进制储存中为：11111110，char为1个字节8个bit刚好容纳这8个数，又因为是有符号数，所以最高位是符号，剩余7位才是数值位
+（3）简化命名
+typedef 原类型名 新类型名
+注意：是起了个新的类型名，还是要设置变量名
+e.g: typedef unsigned long LOVE    // (把ul类型取名为peace)
+      LOVE peace=0（定义了一个这个类型变量为peace并赋值为0）
+e.g：-1
+1111 1111 0xff（0x为16进制的标志）
+long long：4个字节
+sizeof：运算符（字节多大）
+2.常量（定义时候初始化）
+（1）符号常量（提高程序可读性）
+--#define（预处理（编译）命令）符号常量名 数据值  不占存储单元
+--const（运行时候处理） 数据类型 常量名 =初始值 占存储单元
+（2）整常数（int类型）
+--十进制
+--八进制0xxx
+--十六进制0x（xxx）
+U：无符号，e.g:655361U
+L：长整型
+（3）浮点型常数(默认为double类型)
+--小数：0.123/.123（定点）
+--指数：1.34e2（浮点）
+f:float 如果要变成float类型
+L(l):long double
+（4）字符常数（可被当成整型，单引号作为界定符）
+--字符常数：'A'   '//'
+当写字符常量的时候，编译器会自动把他当成对应的ASCll处理，因此字符之间的运算就是ASCll值在运算
+--转义字符:'\n'
+\x:16进制转义字符    \:八进制转义，十进制无对应转义字符
+e.g: '\376'：为八进制转义字符，可以通过八进制到十进制计算公式（加权）转化为十进制和相应的二进制，16进制
+可显示字符：如 ’A’、’?’、’0’等；
+控制字符：如 ’\n’、’\t’、’\a’等；
+特殊字符：如 ’\\’  、’\’’  、’\”’等
+控制字符和特殊字符用转义字符来表示
+(5）字符串常量（双引号）
+“file”“program”
+内存存放时候结尾自动添加\0
+(6)逻辑常数
+false：0     true：1
+--内存：一字节
+e.g:bool flag=false
+cout<<flag<<endl
+3.string类型（c++中）
+“类”类型，头文件string，会生成对象
+str4+=str3; /*str4=str4+str3*/字符串连接
+
+1.运算符（优先级和结合性）
+单目（一元）：a++：a自己+1
+双目（二元）：a+b
+三目（三元）：a？b:c
+ （1）
+赋值运算符
+=
+  （2）
+算术运算符
+-二元：+ - * / %(求余）
+-一元：+，-，++，--
+    （3）
+逻辑运算
+条件，后两个结果（）？（）:()
+非：！（取反）
+与：&&
+或：||
+True：1，False：0
+c++中非0整数为真，对于if，while中，为真则执行第一个语句
+endl：换行符，输出会换行，不加endl会进入缓冲区，屏幕可能暂时看不到，缓冲区满了才会有
+%和/优先级相同，计算是从左往右，括号优先
+hex：16进制
+     （4）
+位运算
+&（与运算）：对应的1则全1，否则0
+|（或运算）：有1则1
+~（按位取反）：逻辑非
+^(异或）：不同则1，相同则0
+一个十六进制对应4位二进制
+子网掩码
+--TCP建立连接前通过IP地址找到目标设备，通过子网掩码判断是否为同一个子网
+     唯有双方地址在同一子网，才能直接通信
+IP地址：网络地址和主机地址，通常会再划分一些子网
+子网掩码：将对应与网络地址和子网地址的位都设为1，对应于主机地址的位都设为0，将ip地址与子网掩码进行&运算，就可以得到IP地址所属的子网
+//IP地址格式转换：
+#include<iostream>
+#include<iomanip>
+using namespace std;
+int main()
+{
+       typedef unsigned long int u_long;
+u_long b1,b2,b3,b4;
+char ch;
+u_long l_addr=0;
+cout<<"请输入点分十进制 IP 地址：";
+cin>>b4>>ch>>b3>>ch>>b2>>ch>>b1;
+l_addr=l_addr | b4;
+l_addr=(l_addr<<8) | b3;
+l_addr=(l_addr<<8) | b2;
+l_addr=(l_addr<<8) | b1;
+cout<<"对应的二进制格式 IP 地址为："<<hex<<l_addr<<endl;
+return 0;
+}
+
+      （5）
+条件运算
+？（）；（）
+       （6）
+逗号运算
+基本数据类型
+1.ASCll  2.关键字（预先定义好的标识符）：auto，bool，char etc. 3.标识符 4.特殊字符
+基本数据类型：：整型（int等）字符型（char 单字符）实数型（float 单精度型 double 双精度型）逻辑型（bool）
+自定义类型：1.数组[] 2.指针* 3.引用 & 4.空类型 void 5.结构 struct 6.联合 union 7.枚举 enum 8.类 class
+数据类型：决定内存空间大小；所占字节与计算机系统和编译器有关；数据取值范围不同；存储格式不同
+
+
+掩码
+低八位掩码：低8位为1，其余为0
+移位
+-左移：低位补0高位舍弃
+-右移：低位舍弃，无符号数高位补0，有符号数补符号位/0
+e.g:0xfffffff8右移两位输出结果是-2,（默认输出十进制），最左边为1111，移动一次补符号位1，移动两次补了两个1，然后移动完仍然是反码，要转为原码得出来-2
+8个bit，1个符号位（最左边，0+，1-）和7个数值位
+
+IP地质：网络地址和主机地址
+移位
+左移
+<<
+右移
+>>
+string
+不是基本数据类型，在标准库中定义，应该先包含相关的头文件string
+
+字符类型转换
+（1）隐式类型
+char ch=’a’;
+int i = 100;
+double d=123.09;  
+cout<<ch+i<<endl;
+cout<<ch+i+d<<endl
+系统自动转换为高精度
+注意：整数/整数默认为整数，若要为浮点数，应该e.g:17/7.0
+（2）显示转换
+--C语法：
+	char ch=’a’;
+	int i = 100;
+	double d=123.09;  
+	cout<<ch+i<<endl;
+	cout<<ch+i+d<<endl
+--C++
+	int i=97;
+            cout<<static_cast<char>(i)<<endl;
+
+
+c语言的I/o
+  1.gets函数
+gets：从键盘输入一组字符
+gets（c1）：c1代表内存
+char c1[20]:20个字符变量
+   2.puts函数
+puts(c1):输出一段
+   3.getchar：从键盘输入一个字符
+-读取输入标准输入缓冲区中所有类型的单个字符（键盘输入，cin>>等）
+   4..putchar：将字符输出到显示器
+    3.scanf函数
+从键盘（按照格式）输入数据
+       e.g:  scanf (“%d%f”, &age, &weight);   从键盘输入两个参数并赋值到age和weight两个内存地址存储
+
+%d%f输入整数和小数时候中间不能空格
+%d：读取十进制整数
+%u：无符号十进制整数
+%f，%lf：读取十进制小数，赋值给float
+%c：读取一个字符
+%s：读取一个字符串
+&：取址符，&age：age的内存地址
+      4.printf函数
+向显示器输出数据
+printf（“格式控制字符串”，参数1，参数2，...）
+格式字符串包括占位符和固定文本，占位符按照顺序对应后面的参数变量
+e.g： printf ( "PI=%f, age: %d.\n", 3.14159, age);  //%f是占位符，输出会用后面的参数替代
+    printf：“”里面是普通字符（原样输出）+格式控制符（与后续变量相关）
+
+二.输出
+e.g： printf("number: %-4d, OK\n", 3);   
+负号靠左，正号靠右，最后数据为4个光标单位宽度（---3）
+
+
+     
+c++函数的I/O
+一.输入
+cin&cout
+<istream>头文件:cin.getline(字符数组名，最大读取长度，分隔符）--分隔符即遇到某字符的时候就停止读取
+二.输出
+--设置宽度
+setw（重复写） setfill  setiosflags（ios::left）（不用重复写）
+e.g:cout<<setw(8)<<'a'<<setw(8)<<'b'<<endl;  //设置宽度,显示一个数需要设置setw
+      cout<<setfill ('*')         //设置填充字符
+       cout<<setiosflags(ios::left)<<setfill('*')  //设置对齐方式
+--设置浮点数表示方式和精度
+e.g:   cout<<setiosflags(ios::fixed)  //定点方式表示浮点数
+         <<setprecision(3)<<f<<endl;  //设置浮点数精度
+          cout<<resetiosflags(ios::fixed)  //清除定点方式
+          <<setiosflags(ios::scientific)  //指数方式表示浮点数
+  ps：ios在系统中处理的反映
+使用setprecision时，没有fixed/scientific的时候setprecision设置的是有效数字，反之为无效数字
+在类 ios 中有一个两字节的格式标志字
+enum { 
+right = 0x0004, //右对齐输出   0000 0000 0000 0100
+
+4.文本读写
+（1）文本文件：ASCll格式
+c++读写实现：
+1.定义文件流对象
+   使用标准库的ifstream（读操作）和ofstream（写操作）
+#include<iostream>
+#include<iomanip>
+#include<fstream>
+using namespace std;
+int main() {
+	ifstream ifile;		//ifstream ifile：ifile是变量名，作为对象
+	ifile.open(C:\\磁盘文件.txt);   //打开文件
+	int sum = 0, value;
+	while (ifile >> value)
+	{
+		sum += value;
+	}
+	cout << "sum is" << sum << endl;
+	ifile.close() ;  //关闭文件
+	return 0;
+}
+ios::in：读打开文件
+ios::out：写打开文件
+ios::app：写文件，不存在则创建一个文件文件，已经打开就在原内容后写入新内容
+ios::binary
+
+ofile<<n<<endl;    //将n写入文件中
+
+2.指定相关联的磁盘文件
+open（）函数指定
+3.文件读写
+>>(读)<<(写)
+4.关闭文件
+close（）
+#include fsream
+
+（2）二进制文件
+控制语句
+选择结构：（1）if
+（2）switch
+循环结构   
+（3）while
+（4）do ~ while
+（5）for
+流程控制：
+（6）continue（循环结构）
+ （7）break （switch&循环结构）
+沟通语句会破坏面向过程（结构化）
+1.if语句
+int a,b,c;
+cin>>a>>b>>c;
+if (a>b)
+if (a>c)  cout<<a<<endl;
+else  cout<<c<<endl;
+else
+if (b>c)  cout<<b<<endl;
+else  cout<<c<<endl;
+注意：else与离他最近的if匹配
+if（条件）
+表达式
+else if（条件）
+表达式
+...
+else
+表达式
+
+2.switch语句
+int x;
+      cin>>x;
+      switch(x/10)
+      {     case 10:
+             case 9: cout<<"优秀"<<endl;
+                           break;
+             case 8:  cout<<"良好"<<endl;
+                            break;
+             case 7:
+             case 6:  cout<<"合格"<<endl;
+                            break;
+             default: cout<<"不及格"<<endl;
+      }
+注意：直到break才停止执行，e.g:碰到case10开始执行，下面的不再进行判断，直到遇见break语句结束
+        合法示例：case 10:、case 'A':、case ENUM_ONE:（枚举常量
+        case a+b：a+b若为变量则不行
+switch括号里面是整型或者枚举型
+3.循环语句
+1）while
+while(循环条件)
+{   }
+2)do-while（先循环一次（do）再决定要不要循环（while判断））；
+do{
+	循环体
+}
+while（表达式）；（注意do-while的while后面要加分号）
+
+（2）
+for（表达式1；循环条件；条件完成后变量操作）
+表达式1：变量初始化
+
+4.控制语句
+（1）break
+1.循环体语句
+   跳出循环体执行后面语句（全部循环终止）
+for(i=1;i<=100;i++)
+{if(i%3==0) break;   //==用于判断是否正确
+sum=sum+i;
+}执行到3的时候跳出循环
+2.switch语句
+（2）continue
+结束本次循环，下一次继续
+5.随机数
+伪随机数：
+函数rand（）可以产生一个0~RAND_MAX之间的随机数
+RAND_MAX:32767-16位有符号整数int 16的最大值
+srand（）函数为随机数列设置种子
+e.g:srand（（unsigned）time（NULL））：time（NULL）获取当前系统时间（秒数）作为种子
+
+#include<iostream>
+#include<fstream>
+#include "ctime"
+using namespace std;
+void main()
+{   ofstream  ofile;
+     ofile.open("rand_num.txt");
+     int n;
+srand((unsigned)time( NULL ));     //去掉之后会怎么样
+    for (int i=0;i<100;i++) 
+    {   n=rand()%100+1;
+         cout <<n<< endl;	
+         ofile<<n<<endl;
+    }	
+    ofile.close();
+}
+
+头文件<cmath>
+：包含幂运算 pow（x,y）pow(2,3)=8
+平方根：sqrt(x)=x
+绝对值：fabs(x)(float)
+	abs(x)(int)
+etc.
+3.空语句
+；（只有一个；）
